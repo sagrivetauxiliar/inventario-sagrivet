@@ -1,0 +1,102 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #f5f7fb;
+  color: #1f2937;
+}
+
+header {
+  background: #0f766e;
+  color: white;
+  padding: 1rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+main {
+  padding: 1.25rem 2rem;
+}
+
+a {
+  color: #0f766e;
+  text-decoration: none;
+}
+
+.cards {
+  display: grid;
+  gap: 0.8rem;
+  grid-template-columns: repeat(5, minmax(120px, 1fr));
+  margin-bottom: 1rem;
+}
+
+.cards article {
+  background: #fff;
+  border-radius: 8px;
+  padding: 0.75rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.search {
+  display: flex;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+
+input,
+button {
+  padding: 0.55rem;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+}
+
+button {
+  background: #0f766e;
+  color: #fff;
+  border: none;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+}
+
+th,
+td {
+  padding: 0.65rem;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: left;
+}
+
+.pagination {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: space-between;
+}
+
+.batch-form {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(140px, 220px));
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.status {
+  padding: 0.2rem 0.45rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  text-transform: capitalize;
+}
+
+.status.vigente {
+  background: #dcfce7;
+}
+
+.status.proximo {
+  background: #fef9c3;
+}
+
+.status.vencido {
+  background: #fee2e2;
+}
