@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }}{% endblock %}
+{% block content %}
+<h2>{{ product.name }} ({{ product.sku }})</h2>
+<p>{{ product.description }}</p>
+<p><strong>Stock mínimo:</strong> {{ product.min_stock }}</p>
+<p><strong>Stock total:</strong> {{ total_stock }}</p>
+
+<h3>Agregar lote</h3>
+<form method="post" class="batch-form">
+  <input type="text" name="lot_code" placeholder="Código de lote" required />
+  <input type="number" name="quantity" min="1" placeholder="Cantidad" required />
+  <input type="date" name="expiration_date" required />
+  <button type="submit">Guardar lote</button>
+</form>
+
+<h3>Lotes registrados</h3>
+<table>
+  <thead>
+    <tr>
+      <th>Lote</th>
+      <th>Cantidad</th>
+      <th>Fecha de vencimiento</th>
+      <th>Estado</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for batch in batches %}
+    <tr>
+      <td>{{ batch.lot_code }}</td>
+      <td>{{ batch.quantity }}</td>
+      <td>{{ batch.expiration_date }}</td>
+      <td>
+        <span class="status {{ batch.status }}">{{ batch.status }}</span>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
